@@ -4,13 +4,12 @@ class SentimentAnalysis:
     def __init__(self):
         self.classifier = pipeline("zero-shot-classification", 'typeform/distilbert-base-uncased-mnli')
 
-        self.labels= ['positive', 'negative', 'neutral',
-                     
-    "The person expresses positive feelings about the product.",
-    "The person expresses negative feelings about the product.",
-    "The person expresses neutral feelings about the product."]
-
-
+        self.labels = [
+    "The text expresses positive sentiment, such as satisfaction or appreciation.",
+    "The text expresses negative sentiment, such as dissatisfaction or criticism.",
+    "The text expresses neutral sentiment, without clear positive or negative feelings."
+]
+        
     def analyze_sentiment(self, text):
         result = self.classifier(text, candidate_labels=self.labels)
         return result['labels'][0]
