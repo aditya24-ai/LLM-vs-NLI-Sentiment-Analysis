@@ -41,7 +41,8 @@ class SentimentAnalysis:
 
 def main():
     analyzer = SentimentAnalysis()
-    sentiment=analyzer.analyze_sentiment("okayish hair dryer.")
-    print(sentiment)
+    user_input=input("Enter your sentence for sentiment analysis: ")
+    sentiment=analyzer.analyze_sentiment(user_input)
+    print(f"Sentiment: {sentiment}")
 if __name__ == "__main__":
     main()
