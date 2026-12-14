@@ -31,7 +31,7 @@ class SentimentAnalysis:
 
     def analyze_sentiment(self, text):
         labels=['positive', 'negative', 'neutral']
-        result = self.classifier(text, ["positive", "negative", "neutral"])
+        result = self.classifier(text, labels)
         return result
 
 def main():
